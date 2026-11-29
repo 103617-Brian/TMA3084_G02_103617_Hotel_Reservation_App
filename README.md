@@ -1,6 +1,8 @@
-# Hotel Reservation App
+﻿# Hotel Reservation App
 
 A Flutter-based hotel reservation prototype developed for TMA3084 Software Engineering Lab, Lab 06 (Lesson 08).
+
+[![Flutter CI](https://github.com/103617-Brian/TMA3084_G02_103617_Hotel_Reservation_App/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/103617-Brian/TMA3084_G02_103617_Hotel_Reservation_App/actions/workflows/ci.yml)
 
 ## Features
 
@@ -20,31 +22,25 @@ A Flutter-based hotel reservation prototype developed for TMA3084 Software Engin
 
 ## Run locally
 
-```bash
-flutter pub get
-flutter run
-```
+    flutter pub get
+    flutter run
 
 ## Run tests
 
-```bash
-flutter analyze
-flutter test
-```
+    flutter analyze
+    flutter test
 
 ## Test coverage
 
 Generate the coverage report:
 
-```bash
-flutter test --coverage --concurrency=1
-```
+    flutter test --coverage --concurrency=1
 
 The project currently achieves 91.89% line coverage across the three application files recorded in the LCOV report.
 
 ## Project
 
 - Course: TMA3084 Software Engineering Lab
-- Lab: 06 – Lesson 08
+- Lab: 06 - Lesson 08
 - Group: G02
 - Matrix number: 103617
