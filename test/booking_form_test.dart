@@ -1,16 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:hotel_reservation_app/services/reservation_service.dart';
 import 'package:hotel_reservation_app/booking_form_page.dart';
 
-Future<void> pumpBookingForm(WidgetTester tester) async {
+class FakeReservationWriter implements ReservationWriter {
+  bool wasCalled = false;
+
+  @override
+  Future<String> createReservation({
+    required String userId,
+    required String guestName,
+    required String phone,
+    required DateTime checkInDate,
+    required int guests,
+    required String roomType,
+    required bool breakfast,
+    required bool policyAccepted,
+  }) async {
+    wasCalled = true;
+    return 'test-reservation-id';
+  }
+}
+
+Future<void> pumpBookingForm(
+  WidgetTester tester, {
+  FakeReservationWriter? writer,
+}) async {
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
 
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
 
-  await tester.pumpWidget(const MaterialApp(home: BookingFormPage()));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: BookingFormPage(
+        reservationWriter: writer ?? FakeReservationWriter(),
+        userId: 'test-user-123',
+      ),
+    ),
+  );
 }
 
 void main() {
@@ -60,7 +90,8 @@ void main() {
     testWidgets('AC4 - Valid details navigate to Choose Your Room', (
       tester,
     ) async {
-      await pumpBookingForm(tester);
+      final writer = FakeReservationWriter();
+      await pumpBookingForm(tester, writer: writer);
 
       await tester.enterText(find.byType(TextFormField).at(0), 'Ali Hassan');
       await tester.enterText(find.byType(TextFormField).at(1), '0123456789');
@@ -81,6 +112,7 @@ void main() {
       expect(find.text('Single Room'), findsOneWidget);
       expect(find.text('Double Room'), findsOneWidget);
       expect(find.text('Family Room'), findsOneWidget);
+      expect(writer.wasCalled, isTrue);
     });
 
     testWidgets('AC5 - Name error disappears after valid name is entered', (

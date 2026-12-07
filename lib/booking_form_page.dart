@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
+import 'services/reservation_service.dart';
 import 'room_type.dart';
 import 'validators.dart';
 import 'room_list_page.dart';
 
 class BookingFormPage extends StatefulWidget {
-  const BookingFormPage({super.key});
+  const BookingFormPage({super.key, this.reservationWriter, this.userId});
+
+  final ReservationWriter? reservationWriter;
+  final String? userId;
 
   @override
   State<BookingFormPage> createState() => _BookingFormPageState();
 }
 
 class _BookingFormPageState extends State<BookingFormPage> {
+  late final ReservationWriter _reservationWriter;
+  bool _isSubmitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _reservationWriter = widget.reservationWriter ?? ReservationService();
+  }
+
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -29,6 +43,76 @@ class _BookingFormPageState extends State<BookingFormPage> {
     _nameController.dispose();
     _phoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submitReservation() async {
+    final isFormValid = _formKey.currentState?.validate() ?? false;
+    final dateError = validateCheckIn(_checkIn);
+    final policyError = validateAgreement(_accepted);
+
+    setState(() {
+      _dateError = dateError;
+      _policyError = policyError;
+    });
+
+    if (!isFormValid || dateError != null || policyError != null) {
+      return;
+    }
+
+    final userId = widget.userId ?? FirebaseAuth.instance.currentUser?.uid;
+
+    if (userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please sign in before making a reservation.'),
+        ),
+      );
+      return;
+    }
+
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+
+    setState(() {
+      _isSubmitting = true;
+    });
+
+    try {
+      await _reservationWriter.createReservation(
+        userId: userId,
+        guestName: _nameController.text.trim(),
+        phone: _phoneController.text.trim(),
+        checkInDate: _checkIn!,
+        guests: _guests.round(),
+        roomType: _room.name,
+        breakfast: _breakfast,
+        policyAccepted: _accepted,
+      );
+
+      if (!mounted) return;
+
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Reservation saved successfully!')),
+      );
+
+      navigator.push(
+        MaterialPageRoute(builder: (context) => const RoomListPage()),
+      );
+    } catch (_) {
+      if (!mounted) return;
+
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Failed to save reservation. Please try again.'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSubmitting = false;
+        });
+      }
+    }
   }
 
   @override
@@ -193,29 +277,10 @@ class _BookingFormPageState extends State<BookingFormPage> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {
-                    final isFormValid =
-                        _formKey.currentState?.validate() ?? false;
-
-                    final dateError = validateCheckIn(_checkIn);
-                    final policyError = validateAgreement(_accepted);
-
-                    setState(() {
-                      _dateError = dateError;
-                      _policyError = policyError;
-                    });
-
-                    if (isFormValid &&
-                        dateError == null &&
-                        policyError == null) {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const RoomListPage(),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('Reserve'),
+                  onPressed: _isSubmitting ? null : _submitReservation,
+                  child: _isSubmitting
+                      ? const CircularProgressIndicator()
+                      : const Text('Reserve'),
                 ),
               ),
             ],
