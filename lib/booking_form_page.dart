@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'gemini_qa_page.dart';
+
 import 'services/reservation_service.dart';
 import 'room_type.dart';
 import 'validators.dart';
@@ -122,6 +124,18 @@ class _BookingFormPageState extends State<BookingFormPage> {
         title: const Text('Hotel Reservation'),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: 'Ask Gemini',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const GeminiQaPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

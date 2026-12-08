@@ -41,48 +41,44 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDwcBBHb5mCsvwGVi3K-UHbbx__z_CrPeY',
-    appId: '1:506030646943:web:87b8b0b8699ae4eeb364aa',
-    messagingSenderId: '506030646943',
-    projectId: 'tma3084-lab-07---103617',
-    authDomain: 'tma3084-lab-07---103617.firebaseapp.com',
-    storageBucket: 'tma3084-lab-07---103617.firebasestorage.app',
-    measurementId: 'G-1THM9XP3BP',
+    apiKey: 'AIzaSyCgckj6sopdqkNfw1UYGkdnuPKKOAlB784',
+    appId: '1:793222529502:web:2bc017caa0a509550f1d4f',
+    messagingSenderId: '793222529502',
+    projectId: 'tma3084-lab-07---1036174',
+    authDomain: 'tma3084-lab-07---1036174.firebaseapp.com',
+    storageBucket: 'tma3084-lab-07---1036174.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAXPtMB4vwD1jx6EylUdBTX2sblW58StYw',
-    appId: '1:506030646943:android:7956120069030897b364aa',
-    messagingSenderId: '506030646943',
-    projectId: 'tma3084-lab-07---103617',
-    storageBucket: 'tma3084-lab-07---103617.firebasestorage.app',
+    apiKey: 'AIzaSyAtwGCYdleZMzVEnUQXcnCE80qmSqOj4Lg',
+    appId: '1:793222529502:android:8757245f804637150f1d4f',
+    messagingSenderId: '793222529502',
+    projectId: 'tma3084-lab-07---1036174',
+    storageBucket: 'tma3084-lab-07---1036174.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyD84GzTm0e7mSrPiqz4ephflTD1VV2VowY',
-    appId: '1:506030646943:ios:25850badebd982b0b364aa',
-    messagingSenderId: '506030646943',
-    projectId: 'tma3084-lab-07---103617',
-    storageBucket: 'tma3084-lab-07---103617.firebasestorage.app',
+    apiKey: 'AIzaSyAYZpm8LzPi36QHvLAwPbFdMyU9JD42VSA',
+    appId: '1:793222529502:ios:c8c93c8683a5c5630f1d4f',
+    messagingSenderId: '793222529502',
+    projectId: 'tma3084-lab-07---1036174',
+    storageBucket: 'tma3084-lab-07---1036174.firebasestorage.app',
     iosBundleId: 'com.example.hotelReservationApp',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyD84GzTm0e7mSrPiqz4ephflTD1VV2VowY',
-    appId: '1:506030646943:ios:25850badebd982b0b364aa',
-    messagingSenderId: '506030646943',
-    projectId: 'tma3084-lab-07---103617',
-    storageBucket: 'tma3084-lab-07---103617.firebasestorage.app',
+    apiKey: 'AIzaSyAYZpm8LzPi36QHvLAwPbFdMyU9JD42VSA',
+    appId: '1:793222529502:ios:c8c93c8683a5c5630f1d4f',
+    messagingSenderId: '793222529502',
+    projectId: 'tma3084-lab-07---1036174',
+    storageBucket: 'tma3084-lab-07---1036174.firebasestorage.app',
     iosBundleId: 'com.example.hotelReservationApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDwcBBHb5mCsvwGVi3K-UHbbx__z_CrPeY',
-    appId: '1:506030646943:web:fb77d85770e53352b364aa',
-    messagingSenderId: '506030646943',
-    projectId: 'tma3084-lab-07---103617',
-    authDomain: 'tma3084-lab-07---103617.firebaseapp.com',
-    storageBucket: 'tma3084-lab-07---103617.firebasestorage.app',
-    measurementId: 'G-Q4HWGQT9L0',
+    apiKey: 'AIzaSyCgckj6sopdqkNfw1UYGkdnuPKKOAlB784',
+    appId: '1:793222529502:web:67b553dce309c1740f1d4f',
+    messagingSenderId: '793222529502',
+    projectId: 'tma3084-lab-07---1036174',
+    authDomain: 'tma3084-lab-07---1036174.firebaseapp.com',
+    storageBucket: 'tma3084-lab-07---1036174.firebasestorage.app',
   );
 }
