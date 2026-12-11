@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'gemini_qa_page.dart';
+import 'hotel_map_page.dart';
 
 import 'services/reservation_service.dart';
 import 'room_type.dart';
@@ -132,6 +133,16 @@ class _BookingFormPageState extends State<BookingFormPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const GeminiQaPage()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'View hotel map',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const HotelMapPage()),
               );
             },
           ),
