@@ -27,12 +27,17 @@ class Hotel {
   }
 }
 
-class HotelService {
+abstract class HotelRepository {
+  Future<List<Hotel>> getHotels();
+}
+
+class HotelService implements HotelRepository {
   HotelService({FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;
 
+  @override
   Future<List<Hotel>> getHotels() async {
     final snapshot = await _firestore.collection('hotels').get();
 

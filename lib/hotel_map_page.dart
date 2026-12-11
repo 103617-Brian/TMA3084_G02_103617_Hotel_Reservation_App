@@ -7,7 +7,9 @@ import 'package:latlong2/latlong.dart';
 import 'services/hotel_service.dart';
 
 class HotelMapPage extends StatefulWidget {
-  const HotelMapPage({super.key});
+  const HotelMapPage({super.key, this.hotelService});
+
+  final HotelRepository? hotelService;
 
   @override
   State<HotelMapPage> createState() => _HotelMapPageState();
@@ -17,7 +19,7 @@ class _HotelMapPageState extends State<HotelMapPage> {
   static const LatLng _fcsitLocation = LatLng(1.46829, 110.42905);
 
   final MapController _mapController = MapController();
-  final HotelService _hotelService = HotelService();
+  late final HotelRepository _hotelService;
 
   List<Hotel> _hotels = [];
   bool _isLoading = true;
@@ -30,6 +32,7 @@ class _HotelMapPageState extends State<HotelMapPage> {
   void initState() {
     super.initState();
 
+    _hotelService = widget.hotelService ?? HotelService();
     _mapTilerKey = dotenv.env['MAPTILER_KEY'] ?? '';
 
     _loadHotels();

@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'gemini_qa_page.dart';
 import 'hotel_map_page.dart';
+import 'services/hotel_service.dart';
 
 import 'services/reservation_service.dart';
 import 'room_type.dart';
@@ -10,10 +11,15 @@ import 'validators.dart';
 import 'room_list_page.dart';
 
 class BookingFormPage extends StatefulWidget {
-  const BookingFormPage({super.key, this.reservationWriter, this.userId});
-
+  const BookingFormPage({
+    super.key,
+    this.reservationWriter,
+    this.userId,
+    this.hotelRepository,
+  });
   final ReservationWriter? reservationWriter;
   final String? userId;
+  final HotelRepository? hotelRepository;
 
   @override
   State<BookingFormPage> createState() => _BookingFormPageState();
@@ -142,7 +148,10 @@ class _BookingFormPageState extends State<BookingFormPage> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const HotelMapPage()),
+                MaterialPageRoute(
+                  builder: (context) =>
+                      HotelMapPage(hotelService: widget.hotelRepository),
+                ),
               );
             },
           ),
