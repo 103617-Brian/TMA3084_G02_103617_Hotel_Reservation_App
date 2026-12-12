@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hotel_reservation_app/hotel_map_page.dart';
@@ -17,6 +18,21 @@ class FakeHotelRepository implements HotelRepository {
     }
 
     return hotels;
+  }
+}
+
+class DeniedGeolocatorPlatform extends GeolocatorPlatform {
+  @override
+  Future<bool> isLocationServiceEnabled() async => true;
+
+  @override
+  Future<LocationPermission> checkPermission() async {
+    return LocationPermission.denied;
+  }
+
+  @override
+  Future<LocationPermission> requestPermission() async {
+    return LocationPermission.denied;
   }
 }
 
@@ -86,5 +102,38 @@ void main() {
       );
       expect(find.byType(CircularProgressIndicator), findsNothing);
     });
+    testWidgets(
+      'AC4 - Denied location permission shows a message and keeps the map available',
+      (tester) async {
+        final previousPlatform = GeolocatorPlatform.instance;
+        GeolocatorPlatform.instance = DeniedGeolocatorPlatform();
+
+        addTearDown(() {
+          GeolocatorPlatform.instance = previousPlatform;
+        });
+
+        final repository = FakeHotelRepository(
+          hotels: [
+            const Hotel(
+              id: 'hotel-1',
+              name: 'Test Hotel',
+              latitude: 1.46829,
+              longitude: 110.42905,
+            ),
+          ],
+        );
+
+        await pumpHotelMap(tester, repository: repository);
+
+        await tester.tap(find.byTooltip('Locate me'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.text('Location permission denied.'), findsOneWidget);
+        expect(find.text('Hotel Map'), findsOneWidget);
+        expect(find.byTooltip('Test Hotel'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
