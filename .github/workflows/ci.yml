@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Create environment file for CI
+        run: echo "MAPTILER_KEY=" > .env
+
       - name: Analyze project
         run: flutter analyze
 
